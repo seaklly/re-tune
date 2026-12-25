@@ -4,6 +4,9 @@
 #include "PluginProcessor.h"
 
 //==============================================================================
+// Look: klinkam.xyz (Pantone 2728 blue, white ink, Doto + Pixelify Sans)
+// inside a Windows 98 style window frame.
+
 class ReTuneLookAndFeel : public juce::LookAndFeel_V4
 {
 public:
@@ -15,9 +18,30 @@ public:
     void positionComboBoxText (juce::ComboBox&, juce::Label&) override;
     juce::Font getComboBoxFont (juce::ComboBox&) override;
     juce::Font getPopupMenuFont() override;
+    void drawPopupMenuBackground (juce::Graphics&, int w, int h) override;
+    void drawPopupMenuItem (juce::Graphics&, const juce::Rectangle<int>& area, bool isSeparator, bool isActive,
+                            bool isHighlighted, bool isTicked, bool hasSubMenu, const juce::String& text,
+                            const juce::String& shortcutKeyText, const juce::Drawable* icon,
+                            const juce::Colour* textColour) override;
+    int getPopupMenuBorderSize() override { return 2; }
     juce::Label* createSliderTextBox (juce::Slider&) override;
+    juce::Font getLabelFont (juce::Label&) override;
 
-    static const juce::Colour bg, panel, panelEdge, accent, text, dim, track;
+    // Site tokens (src/styles/global.css on klinkam.xyz)
+    static const juce::Colour paper, ink, muted, rule, thread, wash;
+    // Windows 98 chrome
+    static const juce::Colour face, light, shadow, darkShadow, hilite;
+
+    // Fonts: Doto for big dot-matrix type, Pixelify Sans for everything else
+    static juce::Font pixel (float height);
+    static juce::Font text (float height, bool bold = false);
+    // Pixelify on its own pixel grid (11 font pixels per em), so it renders crisp:
+    // scale 1.5 = 3 screen pixels per font pixel on Retina
+    static juce::Font crisp (float pixelsPerFontPixel, bool bold = false);
+
+    // "RE|TUNE" with a drawn divider: the font's own | reads as an I
+    static void drawWordmark (juce::Graphics&, juce::Rectangle<int> area, const juce::Font&,
+                              juce::Colour letters, juce::Colour bar, bool dotted);
 };
 
 //==============================================================================
@@ -60,9 +84,15 @@ public:
 
 private:
     void timerCallback() override;
+    void paintFrame (juce::Graphics&);
+    void paintStatusBar (juce::Graphics&);
 
     ReTuneProcessor& proc;
     ReTuneLookAndFeel lnf;
+    juce::Image logo;
+    double lastRate = -1.0;
+
+    juce::Rectangle<int> titleBar, client, statusBar, logoArea, wordmarkArea;
 
     juce::ComboBox keyBox, scaleBox;
     juce::Label keyLabel, scaleLabel;

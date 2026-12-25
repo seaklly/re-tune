@@ -23,12 +23,13 @@ else()
 endif()
 
 juce_add_plugin(ReTune
-    COMPANY_NAME                "Re-Tune"
+    COMPANY_NAME                "klinkam.xyz"
     BUNDLE_ID                   "com.retune.retune"
     PLUGIN_MANUFACTURER_CODE    Rtun
     PLUGIN_CODE                 Rtn1
     FORMATS                     VST3 AU
-    PRODUCT_NAME                "Re-Tune"
+    PRODUCT_NAME                "Re-Tune"          # file name on disk
+    PLUGIN_NAME                 "RE|TUNE"          # name shown in Ableton
     DESCRIPTION                 "Real-time pitch correction"
     IS_SYNTH                    FALSE
     NEEDS_MIDI_INPUT            FALSE
@@ -45,6 +46,13 @@ target_sources(ReTune PRIVATE
 
 target_include_directories(ReTune PRIVATE Source)
 
+# Fonts (Doto, Pixelify Sans: SIL OFL 1.1) and the spiral logo, compiled into the plug-in
+juce_add_binary_data(ReTuneAssets SOURCES
+    Resources/Doto-Black.ttf
+    Resources/PixelifySans-Regular.ttf
+    Resources/PixelifySans-Bold.ttf
+    Resources/spiral.png)
+
 target_compile_definitions(ReTune PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
@@ -53,6 +61,7 @@ target_compile_definitions(ReTune PUBLIC
 
 target_link_libraries(ReTune
     PRIVATE
+        ReTuneAssets
         juce::juce_audio_utils
     PUBLIC
         juce::juce_recommended_config_flags

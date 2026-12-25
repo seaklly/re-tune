@@ -1,4 +1,6 @@
-# Re-Tune
+# RE|TUNE
+
+![RE|TUNE](docs/screenshot.png)
 
 Real-time pitch correction (auto-tune) and pitch shifting for macOS — VST3 + AU, universal (Apple Silicon and Intel).
 
@@ -8,7 +10,7 @@ Real-time pitch correction (auto-tune) and pitch shifting for macOS — VST3 + A
 2. If asked to install Apple's Command Line Tools, click **Install**, wait, then run step 1 again.
 3. First build downloads JUCE and takes a few minutes. When it says **Done!**, the plug-in is installed.
 4. In Ableton Live: **Live → Settings/Preferences → Plug-Ins**, turn on **Use VST3 Plug-in System Folders**, then click **Rescan**.
-5. Browser → **Plug-Ins → VST3 → Re-Tune**. Drag it onto an audio track.
+5. Browser → **Plug-Ins → VST3 → RE|TUNE**. Drag it onto an audio track.
 
 ## Controls
 
@@ -26,11 +28,12 @@ Double-click any knob to reset it.
 ## Tips
 
 - Works best on a single, dry voice (or any monophonic instrument). Put it before reverb/delay.
-- For live singing: arm the track, set Monitor to **In**, and use a low buffer size (128 or below) in Live's Audio settings. Re-Tune adds about 29 ms of latency, which Live compensates on playback.
+- For live singing: arm the track, set Monitor to **In**, and use a low buffer size (128 or below) in Live's Audio settings. RE|TUNE adds about 29 ms of latency, which Live compensates on playback.
 - For the classic hard-tune effect: Retune Speed = Instant, Humanize = 0, pick the song's key.
 
 ## Project layout
 
 - `Source/PitchEngine.h` — the DSP (YIN pitch detection + PSOLA shifting), no JUCE dependency
-- `Source/PluginProcessor.*`, `Source/PluginEditor.*` — plug-in wrapper and UI (JUCE 9)
+- `Source/PluginProcessor.*`, `Source/PluginEditor.*` — plug-in wrapper and UI (JUCE 9), styled after klinkam.xyz in a Windows 98 frame
+- `Resources/` — spiral logo and the Doto and Pixelify Sans fonts (SIL Open Font License 1.1, licences in `Resources/OFL-*.txt`), compiled into the plug-in
 - `tests/engine_test.cpp` — offline tests with synthetic voices (`g++ -O2 -std=c++17 -ISource tests/engine_test.cpp`)
