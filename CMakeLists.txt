@@ -29,7 +29,7 @@ juce_add_plugin(ReTune
     PLUGIN_CODE                 Rtn1
     FORMATS                     VST3 AU
     PRODUCT_NAME                "Re-Tune"          # file name on disk
-    PLUGIN_NAME                 "RE|TUNE"          # name shown in Ableton
+    PLUGIN_NAME                 "RE-TUNE"          # name shown in Ableton (no | : VST3 uses it as a separator)
     DESCRIPTION                 "Real-time pitch correction"
     IS_SYNTH                    FALSE
     NEEDS_MIDI_INPUT            FALSE

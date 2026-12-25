@@ -10,7 +10,7 @@ Real-time pitch correction (auto-tune) and pitch shifting for macOS — VST3 + A
 2. If asked to install Apple's Command Line Tools, click **Install**, wait, then run step 1 again.
 3. First build downloads JUCE and takes a few minutes. When it says **Done!**, the plug-in is installed.
 4. In Ableton Live: **Live → Settings/Preferences → Plug-Ins**, turn on **Use VST3 Plug-in System Folders**, then click **Rescan**.
-5. Browser → **Plug-Ins → VST3 → RE|TUNE**. Drag it onto an audio track.
+5. Browser → **Plug-Ins → VST3 → klinkam.xyz → RE-TUNE**. Drag it onto an audio track.
 
 ## Controls
 
